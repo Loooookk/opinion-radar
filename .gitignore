@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+舆情雷达.app/
+.app-build/
+
+# 运行时本地文件（密钥/缓存/端口，绝不上传）
+.port
+config.json
+sent_cache.json
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# 其它
+*.tmp
+*.tmpdir/
+.Rhistory

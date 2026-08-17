@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>舆情雷达 · 上市公司舆情与股价监控</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">📡</span>
+    <div class="brand-txt">
+      <h1>舆情雷达</h1>
+      <p>上市公司舆情 · 实时股价 · 历史双线对比</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="src-status" id="srcStatus" title="数据源状态"></div>
+    <button class="btn" id="btnRefreshAll">🔄 全部刷新</button>
+    <label class="auto-toggle" title="自动刷新行情与新闻"><input type="checkbox" id="autoToggle" checked> 自动刷新</label>
+    <button class="btn ghost" id="btnSettings">⚙ AI引擎</button>
+    <button class="btn ghost" id="btnHelp">❓ 说明</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="add-box">
+      <input id="addInput" placeholder="输入代码或名称：600519 / 00700 / AAPL / 腾讯" spellcheck="false">
+      <button id="btnAdd" class="btn primary">＋ 添加</button>
+      <div class="hint">
+        支持 <b>A股</b>（sh600519 / sz300750）· <b>港股</b>（hk00700）· <b>美股</b>（usAAPL / AAPL）<br>
+        双击公司名可重命名
+      </div>
+    </div>
+    <ul id="watchlist"></ul>
+    <div class="sidebar-foot">
+      数据来自公开接口，仅供研究参考<br>不构成任何投资建议
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="ov-head">
+      <span class="ov-title">📊 总览</span>
+      <select id="sortSel" class="sort-sel" title="排序方式">
+        <option value="custom">自选顺序</option>
+        <option value="sentDesc">舆情分 高→低</option>
+        <option value="sentAsc">舆情分 低→高</option>
+        <option value="pctDesc">涨跌幅 高→低</option>
+        <option value="pctAsc">涨跌幅 低→高</option>
+        <option value="newsDesc">新闻量 多→少</option>
+      </select>
+    </div>
+    <section id="overview" class="ov-grid"></section>
+
+    <section id="detail" class="detail" hidden>
+      <div class="cards-row">
+        <div class="card quote-card" id="quoteCard"></div>
+        <div class="card sent-card" id="sentCard"></div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-head">
+          <h3>历史舆论走势 × 历史股价 双线对比</h3>
+          <div class="range-btns" id="rangeBtns">
+            <button data-days="22" class="active">1月</button>
+            <button data-days="66">3月</button>
+            <button data-days="132">6月</button>
+            <button data-days="264">1年</button>
+          </div>
+        </div>
+        <div class="legend">
+          <span class="lg"><i class="sw sw-price"></i>股价（左轴）</span>
+          <span class="lg"><i class="sw sw-pos"></i>舆情偏正面（右轴）</span>
+          <span class="lg"><i class="sw sw-neg"></i>舆情偏负面（右轴）</span>
+          <span class="lg"><i class="sw sw-bar"></i>当日新闻量（底柱）</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart"></canvas>
+          <div class="tooltip" id="chartTip" hidden></div>
+        </div>
+      </div>
+
+      <div class="card news-card">
+        <div class="card-head">
+          <h3>最新新闻 · 舆论预测</h3>
+          <span style="display:flex;gap:8px;align-items:center">
+            <span class="news-meta" id="newsMeta"></span>
+            <select id="newsSortSel" class="sort-sel" title="新闻排序">
+              <option value="time">最新优先</option>
+              <option value="pos">最正面优先</option>
+              <option value="neg">最负面优先</option>
+            </select>
+          </span>
+        </div>
+        <ul id="newsList"></ul>
+      </div>
+    </section>
+
+    <section id="empty" class="empty" hidden>
+      <div class="empty-txt">👈 先在左侧添加感兴趣的公司</div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-mask" id="helpMask" hidden>
+  <div class="modal">
+    <h2>舆情雷达 · 使用说明</h2>
+    <div class="modal-body" id="helpBody"></div>
+    <button class="btn primary" id="btnCloseHelp">知道了</button>
+  </div>
+</div>
+
+<div class="modal-mask" id="settingsMask" hidden>
+  <div class="modal">
+    <h2>⚙ AI 舆情引擎设置</h2>
+    <div class="modal-body" id="settingsBody"></div>
+    <div class="modal-actions">
+      <button class="btn" id="btnSettingsTest">🧪 测试分析</button>
+      <button class="btn" id="btnSettingsCancel">取消</button>
+      <button class="btn primary" id="btnSettingsSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
